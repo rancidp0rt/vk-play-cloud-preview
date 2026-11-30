@@ -1,5 +1,5 @@
-import { defaultHourlyPackageIndex, hourlyPackages, imageComparison, media, previewClips, resolutions, scenarios, diagnosticSteps, tariffContexts, tariffs } from './config.mjs';
-import { getRecommendation, modeLabel, networkLimits } from './recommendation.mjs';
+import { defaultHourlyPackageIndex, hourlyPackages, imageComparison, media, previewClips, resolutions, scenarios, diagnosticSteps, tariffContexts, tariffs } from './config.mjs?v=20261130-v14';
+import { getRecommendation, modeLabel, networkLimits } from './recommendation.mjs?v=20261130-v14';
 
 const glyphs = {
   cloud: '<path d="M6.5 18a4.5 4.5 0 1 1 .5-9 5.5 5.5 0 0 1 10.7 1.7A3.7 3.7 0 1 1 18 18Z"/>',

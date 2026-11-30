@@ -1,6 +1,6 @@
-import { defaultHourlyPackageIndex, diagnosticSteps, hourlyPackages, media, previewClips, scenarios, tariffs } from './config.mjs';
-import { compareDiagnostics, getRecommendation } from './recommendation.mjs';
-import { appShell, demoControls, dialogContent, gamePage, hourlyDuration, hourlyPrice, qualityDetails, tariffScreen } from './views.mjs';
+import { defaultHourlyPackageIndex, diagnosticSteps, hourlyPackages, media, previewClips, scenarios, tariffs } from './config.mjs?v=20261130-v14';
+import { compareDiagnostics, getRecommendation } from './recommendation.mjs?v=20261130-v14';
+import { appShell, demoControls, dialogContent, gamePage, hourlyDuration, hourlyPrice, qualityDetails, tariffScreen } from './views.mjs?v=20261130-v14';
 
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
