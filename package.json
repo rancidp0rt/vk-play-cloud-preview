@@ -1,0 +1,12 @@
+{
+  "name": "cloud-connection-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "build:html": "node scripts/build-html.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
