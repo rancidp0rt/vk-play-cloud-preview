@@ -75,11 +75,11 @@ const gameDescription = 'Dota 2 — командная стратегия Valve.
 
 function gameMedia(frame) {
   const current = media.frames[frame];
-  if (!current) return '<p class="media-empty">Иллюстрации пока недоступны.</p>';
+  if (!current) return '<p class="media-empty">Скриншоты пока недоступны.</p>';
 
   return `<figure class="game-media"><div class="media-frame"><img src="${current.src}" alt="${current.alt}"></div>
-    <figcaption>${icon('image', 15)} Иллюстрации прототипа <span aria-live="polite">· ${current.label}</span></figcaption></figure>
-    <div class="gallery" role="group" aria-label="Иллюстрации прототипа">${media.frames.map((item, index) => `<button type="button" class="gallery-item" data-action="frame-${index}" aria-label="${item.label}" aria-pressed="${frame === index}"><span class="media-frame"><img src="${item.src}" alt=""></span><span>${item.label}</span></button>`).join('')}</div>`;
+    <figcaption>${icon('image', 15)} Dota 2 <span aria-live="polite">· ${current.label}</span></figcaption></figure>
+    <div class="gallery" role="group" aria-label="Скриншоты Dota 2">${media.frames.map((item, index) => `<button type="button" class="gallery-item" data-action="frame-${index}" aria-label="${item.label}" aria-pressed="${frame === index}"><span class="media-frame"><img src="${item.src}" alt=""></span><span>${item.label}</span></button>`).join('')}</div>`;
 }
 
 export function gamePage(frame, result) {
@@ -96,12 +96,12 @@ export function gamePage(frame, result) {
       <aside class="game-info" aria-label="Информация об игре"><div class="rating"><span class="rating-value">8,6</span><div><strong>Оценка игроков</strong><small>Демонстрационные данные</small></div></div>
         <ul class="genres" aria-label="Жанры"><li>Экшен</li><li>MOBA</li><li>Стратегия</li></ul>
         <p>${gameDescription}</p><a class="ref-link" href="#game-about">Подробнее об игре</a>
-        <div class="game-details">${media.cover ? `<img class="game-cover" src="${media.cover}" alt="" width="300" height="450">` : ''}
+        <div class="game-details">${media.cover ? `<img class="game-cover" src="${media.cover}" alt="Обложка Dota 2" width="300" height="450">` : ''}
           <dl><div><dt>Разработчик</dt><dd>Valve</dd></div><div><dt>Облачный запуск</dt><dd>До Full HD</dd></div></dl>
         </div>
       </aside>
     </div>
-    <section class="game-about" id="game-about" aria-labelledby="about-title"><h2 id="about-title">Об игре</h2><img class="about-logo" src="${media.logo}" alt="Dota 2" loading="lazy"><p>${gameDescription}</p><p>Игра распространяется бесплатно. Для облачного запуска требуется игровое время по тарифу.</p></section>`;
+    <section class="game-about" id="game-about" aria-labelledby="about-title"><h2 id="about-title">Об игре</h2><img class="about-logo" src="${media.logo}" alt="Логотип Dota 2" loading="lazy"><p>${gameDescription}</p><p>Игра распространяется бесплатно. Для облачного запуска требуется игровое время по тарифу.</p></section>`;
 }
 
 const hourlyDiscountTerms = 'Скидка будет действовать постоянно, если включено автопродление тарифа';
@@ -223,14 +223,15 @@ const stillPreview = () => `<figure class="stream-preview image-comparison" data
   <p class="comparison-status" role="status">Загружаем изображения…</p>
   <div class="comparison-stage" data-mode="split" style="--crop-origin: ${imageComparison.mobileOrigin}">
     <img class="comparison-full" src="${imageComparison.full}" alt="${imageComparison.description}" width="1920" height="1080" draggable="false">
-    <img class="comparison-hd" src="${imageComparison.hd}" alt="${imageComparison.description}" width="1280" height="720" draggable="false" aria-hidden="true">
+    <div class="comparison-hd-layer"><img class="comparison-hd" src="${imageComparison.hd}" alt="${imageComparison.description}" width="1280" height="720" draggable="false" aria-hidden="true"></div>
     <span class="comparison-label comparison-label-hd" aria-hidden="true">HD · 720p</span>
     <span class="comparison-label comparison-label-full" aria-hidden="true">Full HD · 1080p</span>
     <span class="comparison-line" aria-hidden="true"></span>
     <span class="comparison-handle" aria-hidden="true">${icon('back', 12)}${icon('chevron', 12)}</span>
     <input id="comparison-slider" class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Доля кадра в HD" aria-valuetext="50% HD, 50% Full HD" disabled>
   </div>
-  <figcaption>Статичный кадр показывает только детализацию. Плавность и отклик зависят от трансляции.</figcaption>
+  <button type="button" class="comparison-zoom" data-action="preview-zoom" aria-pressed="false" disabled>Крупный план</button>
+  <figcaption>На крупном плане сравните значки и цифры на панели способностей. Плавность и отклик зависят от трансляции.</figcaption>
 </figure>`;
 
 function streamPreview(quality, result) {

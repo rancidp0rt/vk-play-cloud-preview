@@ -3,12 +3,12 @@ export const media = {
   cover: './assets/dota-cover.jpg',
   logo: './assets/dota-logo.png',
   frames: [
-    { src: './assets/dota-match-fight.jpg', label: 'Сумерки', alt: 'Абстрактный пейзаж с фиолетовыми контурами' },
-    { src: './assets/dota-match-pudge.jpg', label: 'Хребет', alt: 'Абстрактный пейзаж с зелёными контурами' },
-    { src: './assets/dota-match-roshan.jpg', label: 'Закат', alt: 'Абстрактный пейзаж с бордовыми контурами' },
-    { src: './assets/dota-hero-juggernaut.jpg', label: 'Горизонт', alt: 'Абстрактный пейзаж с синими контурами' },
-    { src: './assets/dota-hero-roster.jpg', label: 'Дальний край', alt: 'Абстрактный пейзаж с сиреневыми контурами' },
-    { src: './assets/dota-match-base.jpg', label: 'Полярный свет', alt: 'Абстрактный пейзаж с бирюзовыми контурами' },
+    { src: './assets/dota-match-fight.jpg', label: 'Командный бой', alt: 'Герои сражаются под фиолетовым куполом' },
+    { src: './assets/dota-match-pudge.jpg', label: 'Pudge на линии', alt: 'Pudge бросает крюк в сторону Bounty Hunter' },
+    { src: './assets/dota-match-roshan.jpg', label: 'Логово Рошана', alt: 'Герой стоит у входа в логово Рошана' },
+    { src: './assets/dota-hero-juggernaut.jpg', label: 'Juggernaut', alt: 'Карточка Juggernaut с вариантами экипировки' },
+    { src: './assets/dota-hero-roster.jpg', label: 'Галерея героев', alt: 'Таблица героев Dota 2 в игровом меню' },
+    { src: './assets/dota-match-base.jpg', label: 'База Света', alt: 'Команда героев собирается на базе Света' },
   ],
 };
 
@@ -19,8 +19,8 @@ export const previewClips = {};
 export const imageComparison = {
   hd: './assets/dota-preview-720.jpg',
   full: './assets/dota-preview-1080.jpg',
-  description: 'Абстрактная иллюстрация с тонкими линиями и точками для сравнения детализации',
-  mobileOrigin: '52% 45%',
+  description: 'Кадр матча Dota 2: герои в бою, полосы здоровья, мини-карта и панель способностей',
+  mobileOrigin: '56% 68%',
 };
 
 export const resolutions = {

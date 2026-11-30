@@ -312,6 +312,11 @@ const actions = {
   },
   'video-toggle': () => controlVideo(),
   'video-replay': () => controlVideo(true),
+  'preview-zoom': (control) => {
+    const active = control.getAttribute('aria-pressed') !== 'true';
+    control.setAttribute('aria-pressed', String(active));
+    control.closest('.image-comparison').classList.toggle('is-zoomed', active);
+  },
   reset: () => {
     closeDialog(false);
     scenario = 'A';
@@ -346,7 +351,7 @@ document.addEventListener('click', (event) => {
     selectComparisonMode(control.closest('.image-comparison'), action.slice('compare-'.length));
     return;
   }
-  actions[action]?.();
+  actions[action]?.(control);
 });
 
 dialog.addEventListener('cancel', (event) => {
