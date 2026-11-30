@@ -1,5 +1,5 @@
-import { defaultHourlyPackageIndex, hourlyPackages, imageComparison, media, previewClips, resolutions, scenarios, diagnosticSteps, tariffContexts, tariffs } from './config.mjs?v=20261130-v14';
-import { getRecommendation, modeLabel, networkLimits } from './recommendation.mjs?v=20261130-v14';
+import { defaultHourlyPackageIndex, hourlyPackages, imageComparison, media, previewClips, resolutions, scenarios, diagnosticSteps, tariffContexts, tariffs } from './config.mjs?v=20261130-v15-preview';
+import { getRecommendation, modeLabel, networkLimits } from './recommendation.mjs?v=20261130-v15-preview';
 
 const glyphs = {
   cloud: '<path d="M6.5 18a4.5 4.5 0 1 1 .5-9 5.5 5.5 0 0 1 10.7 1.7A3.7 3.7 0 1 1 18 18Z"/>',
@@ -222,8 +222,8 @@ const stillPreview = () => `<figure class="stream-preview image-comparison" data
   </div>
   <p class="comparison-status" role="status">Загружаем изображения…</p>
   <div class="comparison-stage" data-mode="split" style="--crop-origin: ${imageComparison.mobileOrigin}">
-    <img class="comparison-full" src="${imageComparison.full}" alt="${imageComparison.description}" width="1920" height="1080" draggable="false">
-    <div class="comparison-hd-layer"><img class="comparison-hd" src="${imageComparison.hd}" alt="${imageComparison.description}" width="1280" height="720" draggable="false" aria-hidden="true"></div>
+    <img class="comparison-full" src="${imageComparison.full}" alt="${imageComparison.description}" width="1920" height="1080" loading="eager" decoding="async" draggable="false">
+    <div class="comparison-hd-layer"><img class="comparison-hd" src="${imageComparison.hd}" alt="${imageComparison.description}" width="1280" height="720" loading="eager" decoding="async" draggable="false" aria-hidden="true"></div>
     <span class="comparison-label comparison-label-hd" aria-hidden="true">HD · 720p</span>
     <span class="comparison-label comparison-label-full" aria-hidden="true">Full HD · 1080p</span>
     <span class="comparison-line" aria-hidden="true"></span>

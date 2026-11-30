@@ -1,4 +1,4 @@
-import { games, launchMethods, modes, resolutions, tariffContexts, tariffs } from './config.mjs?v=20261130-v14';
+import { games, launchMethods, modes, resolutions, tariffContexts, tariffs } from './config.mjs?v=20261130-v15-preview';
 
 // Product rules for the prototype. Validate these thresholds against real sessions before rollout.
 export const networkLimits = {

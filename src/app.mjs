@@ -1,6 +1,6 @@
-import { defaultHourlyPackageIndex, diagnosticSteps, hourlyPackages, media, previewClips, scenarios, tariffs } from './config.mjs?v=20261130-v14';
-import { compareDiagnostics, getRecommendation } from './recommendation.mjs?v=20261130-v14';
-import { appShell, demoControls, dialogContent, gamePage, hourlyDuration, hourlyPrice, qualityDetails, tariffScreen } from './views.mjs?v=20261130-v14';
+import { defaultHourlyPackageIndex, diagnosticSteps, hourlyPackages, media, previewClips, scenarios, tariffs } from './config.mjs?v=20261130-v15-preview';
+import { compareDiagnostics, getRecommendation } from './recommendation.mjs?v=20261130-v15-preview';
+import { appShell, demoControls, dialogContent, gamePage, hourlyDuration, hourlyPrice, qualityDetails, tariffScreen } from './views.mjs?v=20261130-v15-preview';
 
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
@@ -85,21 +85,95 @@ function showDialog(state, plan) {
 }
 
 function watchComparison(preview) {
-  const images = [...preview.querySelectorAll('img')];
+  const images = [...preview.querySelectorAll('.comparison-stage img')];
   const status = preview.querySelector('.comparison-status');
-  const update = () => {
+  const disclosure = preview.closest('details');
+  let timer;
+  let deadline = 0;
+  let attempt = 0;
+  let running = false;
+  let settled = false;
+  const loaded = image => image.complete && image.naturalWidth > 0;
+  const source = new Map(images.map(image => [image, image.getAttribute('src')]));
+
+  function setState(state, message = '') {
+    preview.dataset.mediaState = state;
+    status.textContent = message;
+    for (const control of preview.querySelectorAll('button, input')) {
+      control.disabled = state !== 'ready';
+    }
+  }
+
+  function stop() {
+    clearTimeout(timer);
+    running = false;
+  }
+
+  function requestImages() {
+    for (const image of images) {
+      if (loaded(image)) continue;
+      const original = source.get(image);
+      if (!original) continue;
+      image.loading = 'eager';
+      if (original.startsWith('data:') || original.startsWith('blob:')) {
+        if (attempt === 0) image.src = original;
+        continue;
+      }
+      const url = new URL(original, document.baseURI);
+      url.searchParams.set('preview', '20261130-v15-preview');
+      if (attempt > 0) url.searchParams.set('retry', String(Date.now()));
+      if (image.src !== url.href) image.src = url.href;
+    }
+  }
+
+  function update() {
+    if (!running) return;
+    if (!preview.isConnected || !dialog.open || (disclosure && !disclosure.open)) {
+      stop();
+      return;
+    }
+    if (images.length === 2 && images.every(loaded)) {
+      stop();
+      settled = true;
+      setState('ready');
+      return;
+    }
     const failed = images.some(image => image.complete && !image.naturalWidth);
-    const ready = images.every(image => image.complete && image.naturalWidth > 0);
-    preview.dataset.mediaState = failed ? 'error' : ready ? 'ready' : 'loading';
-    status.textContent = failed ? 'Не удалось загрузить изображение. Результат проверки и тарифы доступны.'
-      : ready ? '' : 'Загружаем изображения…';
-    for (const control of preview.querySelectorAll('button, input')) control.disabled = !ready;
-  };
+    if (failed || Date.now() >= deadline) {
+      if (attempt === 0) {
+        attempt = 1;
+        deadline = Date.now() + 10000;
+        requestImages();
+      } else if (Date.now() >= deadline) {
+        stop();
+        setState('error', 'Не удалось загрузить оба изображения. Закройте и снова откройте подбор качества, чтобы повторить загрузку.');
+        return;
+      }
+    }
+    clearTimeout(timer);
+    timer = setTimeout(update, 200);
+  }
+
+  function start() {
+    if (running || settled || !dialog.open || (disclosure && !disclosure.open)) return;
+    attempt = 0;
+    running = true;
+    deadline = Date.now() + 10000;
+    setState('loading', 'Загружаем изображения…');
+    requestImages();
+    update();
+  }
+
   for (const image of images) {
     image.addEventListener('load', update);
     image.addEventListener('error', update);
   }
-  update();
+  disclosure?.addEventListener('toggle', () => {
+    if (disclosure.open) start();
+    else stop();
+  });
+  // The dialog and its disclosure must be visible before starting the watchdog.
+  requestAnimationFrame(start);
 }
 
 function refreshTariffResult() {
