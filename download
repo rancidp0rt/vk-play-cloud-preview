@@ -1,0 +1,11 @@
+/.qa/
+/references/
+/audits/
+/.openai/
+/release/
+/node_modules/
+/.npm-cache/
+/screenshots/
+.env
+.env.*
+*.log

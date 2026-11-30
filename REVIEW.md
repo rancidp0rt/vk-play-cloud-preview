@@ -1,6 +1,6 @@
 # Проверяющему
 
-Версия 3.0 доступна в двух режимах. [Карточка Dota 2](https://rancidp0rt.github.io/vk-play-cloud-preview/) · [Демонстрационные сценарии](https://rancidp0rt.github.io/vk-play-cloud-preview/?demo=1) · [Автономный HTML](VK-Play-Cloud-Preview.html)
+Версия 3.0 доступна в двух режимах. [Карточка Dota 2](https://cloud-connection-preview.courageousgate9.chatgpt.site/) · [Демонстрационные сценарии](https://cloud-connection-preview.courageousgate9.chatgpt.site/?demo=1) · [Автономный HTML](VK-Play-Cloud-Preview.html)
 
 Cloud Preview помогает перед оплатой понять, какое качество трансляции доступно при заданных условиях. Диагностика добровольная. Все измерения симулируются, покупка заканчивается демоокном.
 
